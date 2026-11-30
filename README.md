@@ -4,6 +4,14 @@ Site Action Trace is a construction site issue and corrective-action tracking ap
 
 It connects construction projects, customers, site issues, technicians, and work orders to help manage reported problems and track corrective work through completion.
 
+## Application Demonstration
+
+[Download the demonstration video](https://github.com/LilliaParenteau/SiteActionTrace/releases/download/v1.0.0/SiteActionTrace-Demo.mp4)
+
+The video provides a short walkthrough of the application using synthetic demonstration records. No development tools are required to view it.
+
+[View the v1.0.0 release](https://github.com/LilliaParenteau/SiteActionTrace/releases/tag/v1.0.0)
+
 ## Quick Start
 
 ### Requirements
