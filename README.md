@@ -4,6 +4,39 @@ Site Action Trace is a construction site issue and corrective-action tracking ap
 
 It connects construction projects, customers, site issues, technicians, and work orders to help manage reported problems and track corrective work through completion.
 
+## Quick Start
+
+### Requirements
+
+- .NET 10 SDK
+- A web browser
+
+Visual Studio is optional when using the .NET CLI.
+
+### Run with Demonstration Data
+
+1. Clone the repository or select **Code → Download ZIP** on GitHub and extract the files.
+2. Open a terminal in the project directory containing `SiteActionTrace.csproj`.
+3. Initialize the database with demonstration records:
+
+```bash
+dotnet run --project SiteActionTrace.csproj --no-launch-profile -- --seed-demo
+```
+
+4. Start the application:
+
+```bash
+dotnet run --project SiteActionTrace.csproj --launch-profile http
+```
+
+5. Open http://localhost:5091 in your browser.
+
+The initialization command applies database migrations and populates an empty database with two customers, three projects, three technicians, four site issues, and three work orders.
+
+Demonstration records are only inserted when all application tables are empty. Running the initializer again will not overwrite or duplicate existing records.
+
+Press Ctrl+C in the terminal to stop the application.
+
 ## Project Motivation
 
 This project was inspired by my experience working for a construction and engineering company, where I worked with databases and assisted with cloud migration. I wanted to apply that experience to developing an application that connects construction projects, reported site issues, and corrective work through a relational database.
@@ -36,6 +69,7 @@ This project was inspired by my experience working for a construction and engine
 - **Technician Management:** Manage technician information and assigned work orders.
 - **Dashboard:** Monitor active projects, unresolved issues, upcoming work orders, overdue work, and project summaries.
 - **Data Validation:** Protect related records, validate assignments, and prevent duplicate work orders.
+- **Demonstration Data:** Optionally initialize an empty database with synthetic records.
 
 ## Technologies
 
@@ -49,17 +83,11 @@ This project was inspired by my experience working for a construction and engine
 - HTML and CSS
 - xUnit
 
-## Getting Started
+## Visual Studio Setup
 
-### Requirements
+To start with an empty database instead of demonstration records:
 
-- .NET 10 SDK or a compatible newer SDK
-- .NET 10 ASP.NET Core runtime
-- Visual Studio with ASP.NET and web development support
-
-### Setup
-
-1. Clone or download the repository.
+1. Install Visual Studio with ASP.NET and web development support and the .NET 10 SDK.
 2. Open `SiteActionTrace.slnx` in Visual Studio.
 3. Restore NuGet packages if prompted.
 4. Open **Tools → NuGet Package Manager → Package Manager Console**.
@@ -73,16 +101,16 @@ Update-Database
 7. Set `SiteActionTrace` as the startup project.
 8. Run the application using the HTTPS launch profile.
 
-The application uses a local SQLite database named `siteactiontrace.db`, which is excluded from Git. A newly created database starts empty; records can be added through the application.
+The application uses a local SQLite database named `siteactiontrace.db`, which is excluded from Git. When initialized without demonstration data, a new database starts empty and records can be added through the application. Existing records are preserved.
 
 ## Automated Tests
 
-The project includes 22 automated tests covering data relationships, validation, site issue creation, technician assignments, and work-order status changes.
+The project includes 26 automated tests covering data relationships, validation, site issue creation, technician assignments, work-order status changes, and demonstration-data initialization.
 
-Run the tests through Visual Studio Test Explorer or:
+Run the tests through Visual Studio Test Explorer or from the project directory:
 
 ```bash
-dotnet test SiteActionTrace.Tests/SiteActionTrace.Tests.csproj
+dotnet test SiteActionTrace.slnx
 ```
 
 ## Example Workflow
@@ -98,7 +126,7 @@ dotnet test SiteActionTrace.Tests/SiteActionTrace.Tests.csproj
 
 - `Controllers/` — Application workflows and request handling
 - `Models/` — Data models and view models
-- `Data/` — Entity Framework Core database context
+- `Data/` — Entity Framework Core database context and demonstration-data initialization
 - `Migrations/` — Database migrations
 - `Views/` — Razor views
 - `wwwroot/` — Styles and static assets
